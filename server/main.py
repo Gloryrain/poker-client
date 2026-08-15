@@ -63,7 +63,11 @@ def _start_http(ready_event: threading.Event):
 
 # ── WebSocket 健康检查（供 Render 等云平台探活）───────────────
 async def _health_check(connection, request):
-    """响应 HTTP GET，让云平台健康检查通过；其余请求继续走 WebSocket 升级"""
+    """HTTP 健康检查（Render 探活）；WebSocket 升级请求直接放行"""
+    # WebSocket 升级请求带 Upgrade: websocket 头，不能拦截，必须返回 None
+    if request.headers.get('Upgrade', '').lower() == 'websocket':
+        return None
+    # 普通 HTTP GET → 返回 200，让 Render 健康检查通过
     if request.path in ('/', '/health', '/healthz'):
         return connection.respond(
             HTTPStatus.OK,
