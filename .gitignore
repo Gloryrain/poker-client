@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+server/cert.pem
+server/key.pem
+server/generate_cert.py
+server/gen_cert.py
+.vscode/
+*.toml
+FRP_SETUP.md
+SAKURA_FRP_SETUP.md
+frpc_example.toml
+cli_client.py
